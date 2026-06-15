@@ -1,0 +1,15 @@
+blockchain-certificate-verification/
+│
+├── server.js
+├── package.json
+├── contracts/
+│   └── Certificate.sol
+│
+├── public/
+│   ├── index.html
+│   ├── issue.html
+│   ├── verify.html
+│   ├── style.css
+│   └── app.js
+│
+└── certificates/

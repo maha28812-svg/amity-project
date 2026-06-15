@@ -1,0 +1,12 @@
+{
+  "name": "blockchain-certificate-verification",
+  "version": "1.0.0",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "web3": "^4.0.2"
+  }
+}

@@ -1,0 +1,49 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract CertificateVerification {
+
+    struct Certificate {
+        string studentName;
+        string courseName;
+        string certificateHash;
+        bool exists;
+    }
+
+    mapping(string => Certificate) public certificates;
+
+    function issueCertificate(
+        string memory _certId,
+        string memory _studentName,
+        string memory _courseName,
+        string memory _hash
+    ) public {
+
+        certificates[_certId] = Certificate(
+            _studentName,
+            _courseName,
+            _hash,
+            true
+        );
+    }
+
+    function verifyCertificate(string memory _certId)
+        public
+        view
+        returns (
+            string memory,
+            string memory,
+            string memory,
+            bool
+        )
+    {
+        Certificate memory cert = certificates[_certId];
+
+        return (
+            cert.studentName,
+            cert.courseName,
+            cert.certificateHash,
+            cert.exists
+        );
+    }
+}
